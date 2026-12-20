@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppText as Text } from "../../components/ui/AppText";
 
 import { SettingsScreen } from "./components/SettingsScreen";
+import { SecondAccountSection } from "./components/SecondAccountSection";
 import { CloudEnvironmentRows } from "../connection/CloudEnvironmentRows";
 import { LocalEnvironmentList } from "../connection/LocalEnvironmentList";
 import { PullRequestRoutingSettings } from "../connection/PullRequestRoutingSettings";
@@ -204,6 +205,11 @@ export function SettingsEnvironmentsRouteScreen() {
               }
             : {})}
         />
+        {relaySession && !SHOWCASE_ENABLED ? (
+          <View className="mt-5">
+            <SecondAccountSection />
+          </View>
+        ) : null}
         <PullRequestRoutingSettings />
       </ScrollView>
     </SettingsScreen>
